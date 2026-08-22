@@ -16,7 +16,7 @@ namespace Dsw2025Tpi.Api.Configurations
             services.AddDbContext<Dsw2025TpiContext>(options =>
 
             {
-                options.UseSqlServer(configuration.GetConnectionString("Dsw2025Tpi"));
+                options.UseNpgsql(configuration.GetConnectionString("Dsw2025Tpi"));
             });
 
             services.AddScoped<IRepository, EfRepository>();

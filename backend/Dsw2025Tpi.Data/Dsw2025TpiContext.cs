@@ -39,7 +39,7 @@ public class Dsw2025TpiContext : DbContext
                 .HasMaxLength(512);
             eb.Property(p => p.CurrentUnitPrice)
                 .IsRequired()
-                .HasColumnType("decimal(18,2)");
+                .HasPrecision(18, 2);
             eb.Property(p => p.StockQuantity)
                 .IsRequired();
             eb.Property(p => p.IsActive)
@@ -81,7 +81,7 @@ public class Dsw2025TpiContext : DbContext
                 .HasMaxLength(512);
             eb.Property(o => o.TotalAmount)
                 .IsRequired()
-                .HasColumnType("decimal(18,2)");
+                .HasPrecision(18, 2);
             eb.Property(p => p.Status)
                 .HasDefaultValue(OrderStatus.PENDING)
                 .IsRequired();
@@ -101,7 +101,7 @@ public class Dsw2025TpiContext : DbContext
                 .IsRequired();
             eb.Property(oi => oi.Price)
                 .IsRequired()
-                .HasColumnType("decimal(18,2)");
+                .HasPrecision(18, 2);
             eb.HasOne(oi => oi.Order)
                 .WithMany(o => o.OrderItems)
                 .HasForeignKey(oi => oi.OrderId)

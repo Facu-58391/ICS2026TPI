@@ -21,7 +21,7 @@ public static class DbContextExtensions
         if (!context.Customers.Any())
         {
             var customersJson = File.ReadAllText(
-                Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Dsw2025Tpi.Data", "Sources", "customers.json"));
+                Path.Combine(AppContext.BaseDirectory, "Sources", "customers.json"));
             var customers = JsonSerializer.Deserialize<List<Customer>>(customersJson, CachedJsonOptions);
             if (customers != null && customers.Count > 0)
             {
@@ -34,7 +34,7 @@ public static class DbContextExtensions
         if (!context.Products.Any())
         {
             var productsJson = File.ReadAllText(
-                Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Dsw2025Tpi.Data", "Sources", "products.json"));
+                Path.Combine(AppContext.BaseDirectory, "Sources", "products.json"));
             var products = JsonSerializer.Deserialize<List<Product>>(productsJson, CachedJsonOptions);
             if (products != null && products.Count > 0)
             {
@@ -47,7 +47,7 @@ public static class DbContextExtensions
         if (!context.Orders.Any())
         {
             var ordersJson = File.ReadAllText(
-                Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Dsw2025Tpi.Data", "Sources", "orders.json"));
+                Path.Combine(AppContext.BaseDirectory, "Sources", "orders.json"));
             var orders = JsonSerializer.Deserialize<List<Order>>(ordersJson, CachedJsonOptions);
             if (orders != null && orders.Count > 0)
             {
@@ -65,7 +65,7 @@ public static class DbContextExtensions
         if (!context.OrderItems.Any())
         {
             var orderItemsJson = File.ReadAllText(
-                Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Dsw2025Tpi.Data", "Sources", "orderItems.json"));
+                Path.Combine(AppContext.BaseDirectory, "Sources", "orderItems.json"));
             var orderItems = JsonSerializer.Deserialize<List<OrderItem>>(orderItemsJson, CachedJsonOptions);
             if (orderItems != null && orderItems.Count > 0)
             {

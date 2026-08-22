@@ -44,7 +44,7 @@ public class Program
                             var errorMessages = fieldErrors
                                 .Select(error =>
                                 {
-                                    // Detecta si el error es de conversión de tipo (por ejemplo, Guid)
+                                    // Detecta si el error es de conversiï¿½n de tipo (por ejemplo, Guid)
                                     if (error.ErrorMessage.Contains("could not be converted to"))
                                     {
                                         return ($"{fieldName} has an invalid format. Check request model.");
@@ -54,7 +54,7 @@ public class Program
                                     {
                                         return ($"{fieldName} has an invalid format. Check request model.");
                                     }
-                                    // Si no es un error de conversión, usa el mensaje original
+                                    // Si no es un error de conversiï¿½n, usa el mensaje original
                                     return error.ErrorMessage;
                                 })
                                 .ToArray();
@@ -152,7 +152,7 @@ public class Program
 
         builder.Services.AddDbContext<AuthenticateContext>(options =>
         {
-            options.UseSqlServer(builder.Configuration.GetConnectionString("Dsw2025Tpi"));
+            options.UseNpgsql(builder.Configuration.GetConnectionString("Dsw2025Tpi"));
         });
 
         builder.Services.AddCors(options =>
@@ -173,8 +173,12 @@ public class Program
         using (var scope = app.Services.CreateScope())
         {
             var dbContext = scope.ServiceProvider.GetRequiredService<Dsw2025TpiContext>();
-           // dbContext.Database.Migrate(); // Aplica migraciones pendientes  
-            dbContext.SeedDatabase();     // Carga los datos desde los JSON  
+            var authContext = scope.ServiceProvider.GetRequiredService<AuthenticateContext>();
+
+            dbContext.Database.Migrate();     // Aplica migraciones pendientes del dominio
+            authContext.Database.Migrate();   // Aplica migraciones pendientes de Identity
+
+            dbContext.SeedDatabase();     // Carga los datos desde los JSON
 
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
