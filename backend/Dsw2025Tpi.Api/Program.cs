@@ -7,6 +7,7 @@ using Dsw2025Tpi.Data.Helpers;
 using Dsw2025Tpi.Data.Repositories;
 using Dsw2025Tpi.Domain.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +23,10 @@ public class Program
     public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        // Integracion con systemd: avisa readiness (Type=notify) y formatea los logs
+        // para journald. Es un no-op si la app no corre bajo systemd.
+        builder.Host.UseSystemd();
 
         builder.Services.AddTransient<ExceptionMiddleware>();
 
@@ -122,7 +127,12 @@ public class Program
         .AddDefaultTokenProviders();
 
         var jwtConfig = builder.Configuration.GetSection("Jwt");
-        var keyText = jwtConfig["Key"] ?? throw new ArgumentNullException("JWT Key");
+        var keyText = jwtConfig["Key"];
+        if (string.IsNullOrWhiteSpace(keyText))
+        {
+            throw new InvalidOperationException(
+                "Falta la clave de firma JWT. En produccion se define con la variable de entorno Jwt__Key.");
+        }
         var key = Encoding.UTF8.GetBytes(keyText);
         builder.Services.AddAuthentication(options =>
         {
@@ -144,6 +154,14 @@ public class Program
                 };
             });
 
+        var connectionString = builder.Configuration.GetConnectionString("Dsw2025Tpi");
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            throw new InvalidOperationException(
+                "Falta la cadena de conexion 'Dsw2025Tpi'. En produccion se define con la variable " +
+                "de entorno ConnectionStrings__Dsw2025Tpi.");
+        }
+
         builder.Services.AddDomainServices(builder.Configuration);
 
         //  builder.Services.AddScoped<AuthenticateService>();
@@ -152,14 +170,26 @@ public class Program
 
         builder.Services.AddDbContext<AuthenticateContext>(options =>
         {
-            options.UseNpgsql(builder.Configuration.GetConnectionString("Dsw2025Tpi"));
+            options.UseNpgsql(connectionString);
         });
+
+        // Detras de nginx la app recibe HTTP; sin esto no se entera de que el request
+        // original era HTTPS y genera redirects y links con el esquema equivocado.
+        builder.Services.Configure<ForwardedHeadersOptions>(options =>
+        {
+            options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        });
+
+        // En produccion el front se sirve desde el mismo origen que la API, asi que la lista
+        // queda vacia y CORS no interviene. Solo hace falta en desarrollo, con Vite en otro puerto.
+        var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+                             ?? Array.Empty<string>();
 
         builder.Services.AddCors(options =>
         {
             options.AddPolicy("AllowAll", policy =>
-            {//allow all se cambia por el localhost del front para el desarrollo
-                policy.WithOrigins("http://localhost:5173")
+            {
+                policy.WithOrigins(allowedOrigins)
                       .AllowAnyHeader()
                       .AllowAnyMethod()
                       .AllowCredentials();
@@ -193,24 +223,30 @@ public class Program
         }
 
         // Configure the HTTP request pipeline.
+        app.UseForwardedHeaders();
+
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();
             app.UseSwaggerUI();
+
+            // En produccion el TLS lo termina nginx y la app escucha en HTTP local:
+            // redirigir aca produciria un loop de redirects.
+            app.UseHttpsRedirection();
         }
 
         app.UseMiddleware<ExceptionMiddleware>();
 
-        app.UseHttpsRedirection();
+        // CORS antes de la autenticacion: los preflight OPTIONS llegan sin token y,
+        // si pasan primero por el pipeline de auth, se responden con 401.
+        app.UseCors("AllowAll");
 
         app.UseAuthentication();
 
         app.UseAuthorization();
 
-        app.UseCors("AllowAll");
-
         app.MapControllers();
-        
+
         app.MapHealthChecks("/healthcheck");
 
         app.Run();

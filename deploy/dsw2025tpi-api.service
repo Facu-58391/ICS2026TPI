@@ -1,0 +1,42 @@
+# Servicio systemd para la API. Copiar a /etc/systemd/system/dsw2025tpi-api.service
+#
+#   sudo cp deploy/dsw2025tpi-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now dsw2025tpi-api
+
+[Unit]
+Description=ICS2026TPI - Dsw2025Tpi API
+Documentation=https://github.com/Facu-hob/ICS2026TPI
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=notify
+WorkingDirectory=/var/www/dsw2025tpi/api
+ExecStart=/usr/bin/dotnet /var/www/dsw2025tpi/api/Dsw2025Tpi.Api.dll
+
+User=dsw2025tpi
+Group=dsw2025tpi
+
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=dsw2025tpi-api
+
+Environment=ASPNETCORE_ENVIRONMENT=Production
+# Escucha solo en loopback: el unico que entra es nginx.
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5000
+Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
+
+# Secretos (cadena de conexion y clave JWT). Debe ser chmod 600.
+EnvironmentFile=/etc/dsw2025tpi/api.env
+
+# Endurecimiento basico
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/dsw2025tpi/api
+
+[Install]
+WantedBy=multi-user.target
