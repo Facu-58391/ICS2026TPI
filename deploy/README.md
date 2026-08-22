@@ -23,7 +23,7 @@ Frontend y API comparten origen, asi que **no interviene CORS**.
 |---|---|---|
 | Ubuntu Server | 22.04 o 24.04 LTS | Ambas tienen soporte de .NET en los repos de Microsoft |
 | ASP.NET Core Runtime | **8.0** | Los proyectos son `net8.0`. Alcanza el runtime, **no hace falta el SDK** |
-| PostgreSQL | 14 o superior | Npgsql 9 soporta desde 12; 14+ recomendado. Ya lo tenes instalado |
+| PostgreSQL | 14 o superior | Npgsql 8 soporta desde 12; 14+ recomendado. Ya lo tenes instalado |
 | nginx | 1.18+ | Reverse proxy + servidor estatico |
 | certbot | cualquiera | Certificado TLS de Let's Encrypt |
 | systemd | incluido | Supervision del servicio |
@@ -219,6 +219,10 @@ sudo -u postgres pg_dump dsw2025tpi > ~/dsw2025tpi-$(date +%F).sql
 
 ## Notas
 
+- **Fin de soporte de .NET 8: 10/11/2026.** Todos los paquetes de ASP.NET Core
+  y EF Core estan clavados en 8.0.30 para que coincidan con el runtime. El
+  proximo salto natural es .NET 10 (LTS), no .NET 9, que es STS y ya salio de
+  soporte en mayo de 2026.
 - **Migraciones automaticas al arrancar.** Comodo, pero si algun dia corres mas
   de una instancia, dos arranques simultaneos pueden pisarse. Con una sola
   instancia no es un problema.
