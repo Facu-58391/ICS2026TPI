@@ -1,0 +1,22 @@
+[
+  {
+    "id": "c9d8e726-5a4b-3c2c-1e0f-9a8b7c6d5e2f",
+    "customerId": "8ee65b9a-6746-4401-a885-09a9f7c67ed4",
+    "shippingAddress": "Calle Falsa 123",
+    "billingAddress": "Calle Verdadera 456",
+    "date": "2024-06-01T10:00:00Z",
+    "notes": "Compra Personalizada",
+    "totalAmount": 25170.4,
+    "status": 0
+  },
+  {
+    "id": "c8d8e726-5a4c-3c2c-1e0f-9a8b7c6d5e2a",
+    "customerId": "285c69a9-df12-4f83-a3e4-999765b7e938",
+    "shippingAddress": "Av. Siempre Viva 742",
+    "billingAddress": "Av. Siempre Viva 742",
+    "date": "2024-06-02T15:30:00Z",
+    "notes": "Pedido Especial",
+    "totalAmount": 11254.4,
+    "status": 0
+  }
+]
