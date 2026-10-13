@@ -1,0 +1,11 @@
+
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+.git/
+.gitignore
+.env
+.env.*
+**/appsettings.Development.json
+Dockerfile
