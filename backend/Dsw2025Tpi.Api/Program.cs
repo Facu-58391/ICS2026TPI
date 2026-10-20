@@ -152,16 +152,7 @@ public class Program
             options.UseSqlServer(builder.Configuration.GetConnectionString("Dsw2025Tpi"));
         });
 
-        builder.Services.AddCors(options =>
-        {
-            options.AddPolicy("AllowAll", policy =>
-            {//allow all se cambia por el localhost del front para el desarrollo
-                policy.WithOrigins("http://localhost:5173")
-                      .AllowAnyHeader()
-                      .AllowAnyMethod()
-                      .AllowCredentials();
-            });
-        });
+        builder.Services.AddConfiguredCors(builder.Configuration);
 
         var app = builder.Build();
 
@@ -178,11 +169,13 @@ public class Program
 
         app.UseHttpsRedirection();
 
+        app.UseRouting();
+
+        app.UseCors("ConfiguredOrigins");
+
         app.UseAuthentication();
 
         app.UseAuthorization();
-
-        app.UseCors("AllowAll");
 
         app.MapControllers();
         
