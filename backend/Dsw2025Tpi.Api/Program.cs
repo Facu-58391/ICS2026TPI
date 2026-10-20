@@ -3,7 +3,9 @@ using Dsw2025Tpi.Api.Configurations;
 using Dsw2025Tpi.Application.Interfaces;
 using Dsw2025Tpi.Application.Services;
 using Dsw2025Tpi.Data;
-using Dsw2025Tpi.Data.Seeding;
+using Dsw2025Tpi.Data.Helpers;
+using Dsw2025Tpi.Data.Repositories;
+using Dsw2025Tpi.Domain.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -170,9 +172,9 @@ public class Program
 
         using (var scope = app.Services.CreateScope())
         {
-            var databaseSeeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
-            await databaseSeeder.SeedAsync();
-
+            var dbContext = scope.ServiceProvider.GetRequiredService<Dsw2025TpiContext>();
+            // dbContext.Database.Migrate(); // Aplica migraciones pendientes
+            dbContext.SeedDatabase();// Carga los datos desde los JSON
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
             foreach (var roleName in rolesToCreate!)
