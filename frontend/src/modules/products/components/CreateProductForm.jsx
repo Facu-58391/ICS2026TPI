@@ -107,7 +107,7 @@ function CreateProductForm() {
         <Input
           label='SKU'
           error={errors.sku?.message}
-          {...register('sku', { required: 'SKU es requerido',
+          {...register('sku', { required: 'SKU es requerido' ,
             pattern: {
               value: /^SKU-\d+$/,
               message: "El formato debe ser 'SKU-XXX'",
@@ -118,7 +118,7 @@ function CreateProductForm() {
         <Input
           label='Código Único'
           error={errors.cui?.message}
-          {...register('cui', { required: 'Código Único es requerido',
+          {...register('cui', { required: 'Código Único es requerido' ,
             pattern: {
               value: /^INT-\d+$/,
               message: "El formato debe ser 'INT-XXX'",
@@ -129,7 +129,7 @@ function CreateProductForm() {
         <Input
           label='Nombre'
           error={errors.name?.message}
-          {...register('name', { required: 'Nombre es requerido',
+          {...register('name', { required: 'Nombre es requerido' ,
             minLength: {
               value: 3,
               message: 'Debe tener al menos 3 caracteres',
@@ -144,7 +144,7 @@ function CreateProductForm() {
         <Input
           label='Descripción'
           error={errors.description?.message}
-          {...register('description', { required: 'Descripción es requerida',
+          {...register('description', { required: 'Descripción es requerida' ,
             minLength: {
               value: 10,
               message: 'Debe tener al menos 10 caracteres',
@@ -161,12 +161,12 @@ function CreateProductForm() {
           type='number'
           error={errors.price?.message}
           {...register('price', {
-            required: 'El precio es requerido',
-            min: {
-              value: 1,
-              message: 'El precio debe ser mayor a cero',
-            },
-          })}
+          required: 'El precio es requerido',
+          min: {
+            value: 1,
+            message: 'El precio debe ser mayor a cero',
+          },
+        })}
         />
 
         <Input
@@ -174,12 +174,12 @@ function CreateProductForm() {
           type='number'
           error={errors.stock?.message}
           {...register('stock', {
-            required: 'El stock es requerido',
-            min: {
-              value: 0,
-              message: 'No puede tener un stock negativo',
-            },
-          })}
+          required: 'El stock es requerido',
+          min: {
+            value: 0,
+            message: 'No puede tener un stock negativo',
+          },
+        })}
         />
 
         <div className="sm:text-end">
