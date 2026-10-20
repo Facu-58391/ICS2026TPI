@@ -29,3 +29,39 @@ Del relevamiento preliminar se identificaron los siguientes requisitos:
 
 - Lenguaje: C# 12.0
 - Plataforma: .NET 8
+
+## Inicialización de bases de datos
+
+El arranque de la API no aplica migraciones. Las migraciones de `Dsw2025TpiContext`
+y `AuthenticateContext` deben ejecutarse mediante un procedimiento operativo
+controlado antes de iniciar la aplicación. El esquema debe existir para que el
+seeding o la inicialización de roles puedan ejecutarse.
+
+`DatabaseInitialization:EnableAutoSeeding` y
+`DatabaseInitialization:EnableRoleInitialization` tienen valor `false` por
+defecto tanto en `appsettings.json` como en `appsettings.Development.json`. Con
+ambas opciones deshabilitadas, el inicio no crea un scope ni resuelve servicios
+de base de datos o roles. `/healthcheck` continúa disponible.
+
+En una base de datos local descartable ya aprovisionada, las opciones se pueden
+habilitar de forma explícita mediante variables de entorno:
+
+```text
+DatabaseInitialization__EnableAutoSeeding=true
+DatabaseInitialization__EnableRoleInitialization=true
+```
+
+El seeding consulta las tablas existentes antes de ejecutarse, pero no está
+protegido contra carreras entre varias instancias. No habilitar
+`EnableAutoSeeding` en despliegues productivos normales. En Azure, configurar
+explícitamente ambas opciones como `false`:
+
+```text
+DatabaseInitialization__EnableAutoSeeding=false
+DatabaseInitialization__EnableRoleInitialization=false
+```
+
+En producción, aprovisionar el esquema y los roles mediante un procedimiento
+explícito y trazable, separado del arranque de la API. Si más adelante se requiere
+seeding productivo, implementarlo como comando o job de ejecución única con
+autorización y trazabilidad, no como inicialización automática de cada instancia.
