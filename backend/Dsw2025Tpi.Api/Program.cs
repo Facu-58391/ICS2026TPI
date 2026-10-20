@@ -3,9 +3,7 @@ using Dsw2025Tpi.Api.Configurations;
 using Dsw2025Tpi.Application.Interfaces;
 using Dsw2025Tpi.Application.Services;
 using Dsw2025Tpi.Data;
-using Dsw2025Tpi.Data.Helpers;
-using Dsw2025Tpi.Data.Repositories;
-using Dsw2025Tpi.Domain.Interfaces;
+using Dsw2025Tpi.Data.Seeding;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -44,7 +42,7 @@ public class Program
                             var errorMessages = fieldErrors
                                 .Select(error =>
                                 {
-                                    // Detecta si el error es de conversión de tipo (por ejemplo, Guid)
+                                    // Detecta si el error es de conversiï¿½n de tipo (por ejemplo, Guid)
                                     if (error.ErrorMessage.Contains("could not be converted to"))
                                     {
                                         return ($"{fieldName} has an invalid format. Check request model.");
@@ -54,7 +52,7 @@ public class Program
                                     {
                                         return ($"{fieldName} has an invalid format. Check request model.");
                                     }
-                                    // Si no es un error de conversión, usa el mensaje original
+                                    // Si no es un error de conversiï¿½n, usa el mensaje original
                                     return error.ErrorMessage;
                                 })
                                 .ToArray();
@@ -172,9 +170,8 @@ public class Program
 
         using (var scope = app.Services.CreateScope())
         {
-            var dbContext = scope.ServiceProvider.GetRequiredService<Dsw2025TpiContext>();
-           // dbContext.Database.Migrate(); // Aplica migraciones pendientes  
-            dbContext.SeedDatabase();     // Carga los datos desde los JSON  
+            var databaseSeeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
+            await databaseSeeder.SeedAsync();
 
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
