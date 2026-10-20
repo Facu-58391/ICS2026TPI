@@ -65,3 +65,48 @@ En producción, aprovisionar el esquema y los roles mediante un procedimiento
 explícito y trazable, separado del arranque de la API. Si más adelante se requiere
 seeding productivo, implementarlo como comando o job de ejecución única con
 autorización y trazabilidad, no como inicialización automática de cada instancia.
+
+## Configuración de CORS
+
+La política `ConfiguredOrigins` permite únicamente los orígenes declarados en
+`Cors:AllowedOrigins`. En desarrollo, `appsettings.Development.json` permite
+`http://localhost:5173`; en `appsettings.json` la lista está vacía, por lo que
+ningún navegador externo recibe encabezados CORS hasta configurar un origen.
+Las solicitudes sin encabezado `Origin`, incluidas las llamadas de `curl` y
+`/healthcheck`, siguen funcionando.
+
+En Azure App Service, configurar solo los dominios frontend públicos necesarios
+en **Configuration → Environment variables**. Los índices convierten la
+configuración jerárquica de .NET en variables de entorno:
+
+```text
+Cors__AllowedOrigins__0=https://frontend-ejemplo.com
+Cors__AllowedOrigins__1=https://admin-ejemplo.com
+```
+
+Los dominios anteriores son ejemplos, no dominios de ICS2026. Usar solo el
+origen (`http(s)://host[:puerto]`): no agregar una barra final, rutas, espacios
+ni comodines. No configurar ningún origen si no hay un frontend público
+separado. Los cambios de configuración de App Service requieren reiniciar la
+API para que la política se vuelva a cargar.
+
+Verificación local con la API en ejecución (ajustar el puerto al indicado por
+`dotnet run`):
+
+```powershell
+curl.exe -i -X OPTIONS "http://localhost:5142/api/auth/login" `
+	-H "Origin: http://localhost:5173" `
+	-H "Access-Control-Request-Method: POST" `
+	-H "Access-Control-Request-Headers: content-type,authorization"
+
+curl.exe -i -X OPTIONS "http://localhost:5142/api/auth/login" `
+	-H "Origin: https://origen-no-autorizado.example" `
+	-H "Access-Control-Request-Method: POST"
+
+curl.exe -i "http://localhost:5142/healthcheck"
+```
+
+La primera respuesta debe incluir `Access-Control-Allow-Origin:
+http://localhost:5173`; la segunda no debe incluir `Access-Control-Allow-Origin`.
+La comprobación de salud debe responder correctamente incluso cuando la lista
+de orígenes esté vacía.
