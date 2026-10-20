@@ -66,9 +66,9 @@ export default function ProductCard({
           </p>
         )}
 
-          {isMaxReached && (
-            <span className="text-sm text-red-600 font-medium">No hay stock</span>
-          )}
+        {isMaxReached && (
+          <span className="text-sm text-red-600 font-medium">No hay stock</span>
+        )}
 
         <div className="flex items-center gap-4 mt-auto pt-3">
           <QuantitySelector

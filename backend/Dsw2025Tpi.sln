@@ -33,6 +33,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{BC65CBE5-E
 		ProductUpdate_Case3.json = ProductUpdate_Case3.json
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dsw2025Tpi.Tests", "Dsw2025Tpi.Tests\Dsw2025Tpi.Tests.csproj", "{6ED3CCF6-A8F0-4686-8493-28A4692039AF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,10 @@ Global
 		{AD606BCA-F693-45E2-A6BD-3C7FCBADE0D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AD606BCA-F693-45E2-A6BD-3C7FCBADE0D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AD606BCA-F693-45E2-A6BD-3C7FCBADE0D2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6ED3CCF6-A8F0-4686-8493-28A4692039AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6ED3CCF6-A8F0-4686-8493-28A4692039AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6ED3CCF6-A8F0-4686-8493-28A4692039AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6ED3CCF6-A8F0-4686-8493-28A4692039AF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -19,4 +19,13 @@
     <ProjectReference Include="..\Dsw2025Tpi.Application\Dsw2025Tpi.Application.csproj" />
   </ItemGroup>
 
+  
+  <ItemGroup>
+    <Content Include="..\Dsw2025Tpi.Data\Sources\*.json"
+            Link="Sources\%(Filename)%(Extension)"
+            CopyToOutputDirectory="PreserveNewest"
+            CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+
 </Project>
