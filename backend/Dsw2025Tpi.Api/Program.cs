@@ -159,10 +159,22 @@ public class Program
         await app.InitializeDatabaseAsync();
 
         // Configure the HTTP request pipeline.
-        if (app.Environment.IsDevelopment())
+        var swaggerEnabled =
+        app.Environment.IsDevelopment() ||
+        app.Configuration.GetValue<bool>("Swagger:Enabled");
+
+        if (swaggerEnabled)
         {
             app.UseSwagger();
-            app.UseSwaggerUI();
+
+            app.UseSwaggerUI(options =>
+            {
+                options.RoutePrefix = "swagger";
+                options.SwaggerEndpoint(
+                    "/swagger/v1/swagger.json",
+                    "ICS2026TPI API v1"
+                );
+            });
         }
 
         app.UseMiddleware<ExceptionMiddleware>();
