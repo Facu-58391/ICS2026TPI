@@ -3,7 +3,6 @@ using Dsw2025Tpi.Api.Configurations;
 using Dsw2025Tpi.Application.Interfaces;
 using Dsw2025Tpi.Application.Services;
 using Dsw2025Tpi.Data;
-using Dsw2025Tpi.Data.Seeding;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -166,24 +165,7 @@ public class Program
 
         var app = builder.Build();
 
-        var rolesToCreate = builder.Configuration.GetSection("Roles").Get<List<string>>();
-
-        using (var scope = app.Services.CreateScope())
-        {
-            var databaseSeeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
-            await databaseSeeder.SeedAsync();
-
-            var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-
-            foreach (var roleName in rolesToCreate!)
-            {
-                if (!await roleManager.RoleExistsAsync(roleName))
-                {
-                    await roleManager.CreateAsync(new IdentityRole(roleName));
-                }
-            }
-
-        }
+        await app.InitializeDatabaseAsync();
 
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
