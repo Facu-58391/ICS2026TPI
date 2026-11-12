@@ -30,6 +30,25 @@ Del relevamiento preliminar se identificaron los siguientes requisitos:
 - Lenguaje: C# 12.0
 - Plataforma: .NET 8
 
+## Pruebas automatizadas
+
+La solución incluye `ECommerce.UnitTests` y `ECommerce.IntegrationTests` en
+`tests/`. La fábrica de integración configura el entorno `Testing` y usa SQLite
+en memoria compartida. Desde la carpeta `backend/`, compilar y ejecutar todas
+las pruebas con:
+
+```powershell
+dotnet build .\Dsw2025Tpi.sln
+dotnet test .\Dsw2025Tpi.sln
+```
+
+Para ejecutar un proyecto de pruebas individual:
+
+```powershell
+dotnet test .\tests\ECommerce.UnitTests\ECommerce.UnitTests.csproj
+dotnet test .\tests\ECommerce.IntegrationTests\ECommerce.IntegrationTests.csproj
+```
+
 ## Inicialización de bases de datos
 
 El arranque de la API no aplica migraciones. Las migraciones de `Dsw2025TpiContext`
