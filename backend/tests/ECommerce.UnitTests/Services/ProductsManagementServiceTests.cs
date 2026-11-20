@@ -6,7 +6,7 @@ using Dsw2025Tpi.Domain.Entities;
 using Dsw2025Tpi.Domain.Interfaces;
 using Moq;
 
-namespace Dsw2025Tpi.Tests.Services;
+namespace ECommerce.UnitTests.Services;
 
 public class ProductsManagementServiceTests
 {

@@ -6,7 +6,7 @@ using Dsw2025Tpi.Domain.Interfaces;
 using Moq;
 using ApplicationInvalidOperationException = Dsw2025Tpi.Application.Exceptions.InvalidOperationException;
 
-namespace Dsw2025Tpi.Tests.Services;
+namespace ECommerce.UnitTests.Services;
 
 public class OrdersManagementServiceTests
 {

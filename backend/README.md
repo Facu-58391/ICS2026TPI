@@ -30,6 +30,17 @@ Del relevamiento preliminar se identificaron los siguientes requisitos:
 - Lenguaje: C# 12.0
 - Plataforma: .NET 8
 
+## Pruebas automatizadas
+
+Las pruebas unitarias, incluidas las de servicios, están en
+`tests/ECommerce.UnitTests/`. Las pruebas de integración de la API están en
+`tests/ECommerce.IntegrationTests/`. Desde `backend/`, ejecutar todas las
+pruebas de la solución con:
+
+```powershell
+dotnet test .\Dsw2025Tpi.sln
+```
+
 ## Inicialización de bases de datos
 
 El arranque de la API no aplica migraciones. Las migraciones de `Dsw2025TpiContext`

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Dsw2025Tpi.Tests.Cors;
+namespace ECommerce.UnitTests.Cors;
 
 public class CorsPolicyTests
 {
