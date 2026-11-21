@@ -7,7 +7,7 @@ using Dsw2025Tpi.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace ECommerce.IntegrationTests;
+namespace Dsw2025Tpi.IntegrationTests;
 
 internal static class TestAuthentication
 {

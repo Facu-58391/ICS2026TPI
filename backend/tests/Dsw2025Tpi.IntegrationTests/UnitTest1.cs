@@ -1,4 +1,4 @@
-namespace ECommerce.IntegrationTests;
+namespace Dsw2025Tpi.IntegrationTests;
 
 [Collection("IntegrationTests")]
 public class UnitTest1

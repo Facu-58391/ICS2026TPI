@@ -6,7 +6,7 @@ using Dsw2025Tpi.Domain.Interfaces;
 using Moq;
 using ApplicationInvalidOperationException = Dsw2025Tpi.Application.Exceptions.InvalidOperationException;
 
-namespace ECommerce.UnitTests.Services;
+namespace Dsw2025Tpi.UnitTests.Services;
 
 public class OrdersManagementServiceTests
 {
@@ -44,7 +44,7 @@ public class OrdersManagementServiceTests
     }
 
     [Fact]
-    public async Task CreateOrder_WhenProductStockIsInsufficient_ThrowsAndDoesNotMutateOrPersist()
+    public async Task CreateOrder_WhenProductStockIsInsufficient_ThrowsInsufficientStockException()
     {
         var customer = new Customer("Test Customer", "customer@example.com", "555-0100");
         var product = MakeProduct("SKU-001", "INT-001", "Mouse", 10m, 2);
@@ -62,7 +62,7 @@ public class OrdersManagementServiceTests
     }
 
     [Fact]
-    public async Task CreateOrder_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundWithoutProductOrOrderChanges()
+    public async Task CreateOrder_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException()
     {
         var repository = new Mock<IRepository>();
         repository

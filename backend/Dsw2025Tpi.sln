@@ -35,11 +35,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{BC65CBE5-E
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ECommerce.UnitTests", "tests\ECommerce.UnitTests\ECommerce.UnitTests.csproj", "{9C44340C-0DF1-40DF-9AF2-9F9BF9D8BE0F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dsw2025Tpi.UnitTests", "tests\Dsw2025Tpi.UnitTests\Dsw2025Tpi.UnitTests.csproj", "{9C44340C-0DF1-40DF-9AF2-9F9BF9D8BE0F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ECommerce.IntegrationTests", "tests\ECommerce.IntegrationTests\ECommerce.IntegrationTests.csproj", "{D35CE898-A747-47A2-822F-74333ADAA09B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dsw2025Tpi.IntegrationTests", "tests\Dsw2025Tpi.IntegrationTests\Dsw2025Tpi.IntegrationTests.csproj", "{D35CE898-A747-47A2-822F-74333ADAA09B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ECommerce.EndToEndTests", "tests\ECommerce.EndToEndTests\ECommerce.EndToEndTests.csproj", "{79EE34ED-2FEA-47D6-A2C5-B4D243EB9CEC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dsw2025Tpi.EndToEndTests", "tests\Dsw2025Tpi.EndToEndTests\Dsw2025Tpi.EndToEndTests.csproj", "{79EE34ED-2FEA-47D6-A2C5-B4D243EB9CEC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

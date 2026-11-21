@@ -1,4 +1,4 @@
-namespace ECommerce.UnitTests;
+namespace Dsw2025Tpi.UnitTests;
 
 public class UnitTest1
 {

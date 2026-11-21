@@ -1,7 +1,7 @@
 using Dsw2025Tpi.Data.Seeding;
 using Dsw2025Tpi.Domain.Entities;
 
-namespace ECommerce.UnitTests.Seeding;
+namespace Dsw2025Tpi.UnitTests.Seeding;
 
 public sealed class JsonSeedDataReaderTests
 {

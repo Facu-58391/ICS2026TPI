@@ -4,12 +4,12 @@ using System.Net.Http.Json;
 using Dsw2025Tpi.Application.Dtos;
 using Dsw2025Tpi.Domain.Entities;
 
-namespace ECommerce.EndToEndTests;
+namespace Dsw2025Tpi.EndToEndTests;
 
 public sealed class OrderFlowTests
 {
     [Fact]
-    public async Task Client_Creates_Order_And_Sees_Updated_Stock()
+    public async Task CreateOrder_WhenAuthenticatedAsClient_PersistsOrderAndUpdatesStock()
     {
         const string sku = "E2E-ORDER-001";
         const string username = "cliente-e2e";

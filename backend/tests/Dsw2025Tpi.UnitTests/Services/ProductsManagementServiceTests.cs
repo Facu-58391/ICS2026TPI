@@ -6,7 +6,7 @@ using Dsw2025Tpi.Domain.Entities;
 using Dsw2025Tpi.Domain.Interfaces;
 using Moq;
 
-namespace ECommerce.UnitTests.Services;
+namespace Dsw2025Tpi.UnitTests.Services;
 
 public class ProductsManagementServiceTests
 {
@@ -62,7 +62,7 @@ public class ProductsManagementServiceTests
     [InlineData(-1, 49.99, "Stock cannot be negative or zero.")]
     [InlineData(10, 0, "CurrentUnitPrice cannot be negative or zero.")]
     [InlineData(10, -1, "CurrentUnitPrice cannot be negative or zero.")]
-    public async Task AddProduct_WithInvalidStockOrPrice_ThrowsValidationExceptionBeforeRepositoryAccess(
+    public async Task AddProduct_WithInvalidStockOrPrice_ThrowsInvalidDataException(
         int stockQuantity,
         decimal currentUnitPrice,
         string expectedError)

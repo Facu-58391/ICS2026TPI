@@ -32,10 +32,15 @@ Del relevamiento preliminar se identificaron los siguientes requisitos:
 
 ## Pruebas automatizadas
 
-Las pruebas unitarias, incluidas las de servicios, están en
-`tests/ECommerce.UnitTests/`. Las pruebas de integración de la API están en
-`tests/ECommerce.IntegrationTests/`. Desde `backend/`, ejecutar todas las
-pruebas de la solución con:
+- Unitarias en `tests/Dsw2025Tpi.UnitTests/`.
+- Integración de la API en `tests/Dsw2025Tpi.IntegrationTests/`.
+- E2E de la API en `tests/Dsw2025Tpi.EndToEndTests/`.
+
+Los casos obligatorios usan los identificadores del TP4. Sus aserciones
+verifican las excepciones de la aplicación y el HTTP 400 que el TP admite
+para el SKU duplicado.
+
+Desde `backend/` se ejecuta la solución completa con el siguiente comando.
 
 ```powershell
 dotnet test .\Dsw2025Tpi.sln

@@ -4,7 +4,7 @@ using Dsw2025Tpi.Domain.Entities;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
-namespace ECommerce.UnitTests.Seeding;
+namespace Dsw2025Tpi.UnitTests.Seeding;
 
 public sealed class DatabaseSeederTests
 {

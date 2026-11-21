@@ -17,7 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Dsw2025Tpi.Application\Dsw2025Tpi.Application.csproj" />
-    <InternalsVisibleTo Include="ECommerce.EndToEndTests" />
+    <InternalsVisibleTo Include="Dsw2025Tpi.EndToEndTests" />
   </ItemGroup>
 
   

@@ -15,7 +15,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace ECommerce.EndToEndTests;
+namespace Dsw2025Tpi.EndToEndTests;
 
 internal sealed class EndToEndApplication : IAsyncDisposable
 {
@@ -41,8 +41,8 @@ internal sealed class EndToEndApplication : IAsyncDisposable
             ["DatabaseInitialization:EnableAutoSeeding"] = "false",
             ["DatabaseInitialization:EnableRoleInitialization"] = "false",
             ["Jwt:Key"] = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)),
-            ["Jwt:Issuer"] = "ECommerce.EndToEndTests",
-            ["Jwt:Audience"] = "ECommerce.EndToEndTests",
+            ["Jwt:Issuer"] = "Dsw2025Tpi.EndToEndTests",
+            ["Jwt:Audience"] = "Dsw2025Tpi.EndToEndTests",
             ["Jwt:ExpireInMinutes"] = "5",
             ["Roles:0"] = "Client"
         });
