@@ -37,7 +37,7 @@ public class ProductsController : ControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> GetAllProductsAsync([FromQuery] ProductModel.FilterProduct request)
     {
-        var products = await _service.GetAllProducts(request);
+        var products = await _service.GetAllProducts(request with { Status = "enabled" });
         if (products == null) return NoContent();
         return Ok(products);
     }

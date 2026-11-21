@@ -13,18 +13,35 @@ namespace ECommerce.IntegrationTests;
 
 public sealed class CustomWebApplicationFactory : WebApplicationFactory<Program>
 {
-    private readonly SqliteConnection _connection =
-        new("Data Source=IntegrationTests;Mode=Memory;Cache=Shared");
+    // EnsureCreated initializes each schema in its own SQLite database.
+    private readonly SqliteConnection _applicationConnection = new("Data Source=:memory:");
+    private readonly SqliteConnection _identityConnection = new("Data Source=:memory:");
 
-    public CustomWebApplicationFactory()
+    public async Task InitializeDatabasesAsync()
     {
-        _connection.Open();
+        await _applicationConnection.OpenAsync();
+        await _identityConnection.OpenAsync();
+
+        await using var scope = Services.CreateAsyncScope();
+        var applicationContext = scope.ServiceProvider.GetRequiredService<Dsw2025TpiContext>();
+        var identityContext = scope.ServiceProvider.GetRequiredService<AuthenticateContext>();
+        await applicationContext.Database.EnsureCreatedAsync();
+        await identityContext.Database.EnsureCreatedAsync();
     }
+
+    public HttpClient CreateApiClient() =>
+        CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost"),
+            AllowAutoRedirect = false
+        });
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
         builder.UseSetting("Jwt:Key", "integration-tests-only-signing-key-not-for-production");
+        builder.UseSetting("DatabaseInitialization:EnableAutoSeeding", "false");
+        builder.UseSetting("DatabaseInitialization:EnableRoleInitialization", "false");
 
         builder.ConfigureTestServices(services =>
         {
@@ -34,9 +51,9 @@ public sealed class CustomWebApplicationFactory : WebApplicationFactory<Program>
             services.RemoveAll<IDbContextOptionsConfiguration<AuthenticateContext>>();
 
             services.AddDbContext<Dsw2025TpiContext>(options =>
-                options.UseSqlite(_connection));
+                options.UseSqlite(_applicationConnection));
             services.AddDbContext<AuthenticateContext>(options =>
-                options.UseSqlite(_connection));
+                options.UseSqlite(_identityConnection));
         });
     }
 
@@ -46,7 +63,8 @@ public sealed class CustomWebApplicationFactory : WebApplicationFactory<Program>
 
         if (disposing)
         {
-            _connection.Dispose();
+            _identityConnection.Dispose();
+            _applicationConnection.Dispose();
         }
     }
 }

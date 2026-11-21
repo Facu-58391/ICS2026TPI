@@ -41,13 +41,20 @@ public class ProductsManagementService : IProductsManagementService
 
     public async Task<ProductModel.ResponsePagination> GetAllProducts(ProductModel.FilterProduct request)
     {
-        var isActive = request.Status == "enabled"
+        var isActive = string.Equals(request.Status, "enabled", StringComparison.OrdinalIgnoreCase)
                 ? (bool?)true
-                : request.Status == "disabled"
+                : string.Equals(request.Status, "disabled", StringComparison.OrdinalIgnoreCase)
                 ? (bool?)false
                 : null;
-        var activeProducts = await _repository.GetFiltered<Product>(p => ((isActive == null || p.IsActive == isActive)
-        && string.IsNullOrEmpty(request.Search) || p.Name.Contains(request.Search)));
+        var search = request.Search?.Trim();
+        var hasSearch = !string.IsNullOrEmpty(search);
+        var searchTerm = search?.ToLowerInvariant();
+        var activeProducts = await _repository.GetFiltered<Product>(p =>
+            (isActive == null || p.IsActive == isActive)
+            && (!hasSearch
+                || p.Name.ToLower().Contains(searchTerm!)
+                || p.Sku.ToLower().Contains(searchTerm!)
+                || p.InternalCode.ToLower().Contains(searchTerm!)));
 
         if (activeProducts is null || !activeProducts.Any())
                     throw new NoContentException("No products were found", ExceptionErrorCodes.NoProducts);
