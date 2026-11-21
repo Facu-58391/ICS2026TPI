@@ -10,6 +10,7 @@ namespace ECommerce.UnitTests.Services;
 
 public class OrdersManagementServiceTests
 {
+
     [Fact]
     public async Task CreateOrder_WithValidItemsAndStock_CalculatesTotalAndDecrementsProductStock()
     {
