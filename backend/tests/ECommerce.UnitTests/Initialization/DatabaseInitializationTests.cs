@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Dsw2025Tpi.Tests.Initialization;
+namespace ECommerce.UnitTests.Initialization;
 
 public sealed class DatabaseInitializationTests
 {
