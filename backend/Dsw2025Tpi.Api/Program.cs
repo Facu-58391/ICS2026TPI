@@ -18,8 +18,14 @@ public class Program
 {
     public static async Task Main(string[] args)
     {
-        var builder = WebApplication.CreateBuilder(args);
+        var app = await CreateApplicationAsync(WebApplication.CreateBuilder(args));
+        await app.RunAsync();
+    }
 
+    internal static async Task<WebApplication> CreateApplicationAsync(
+        WebApplicationBuilder builder,
+        Action<IServiceCollection>? configureServices = null)
+    {
         builder.Services.AddTransient<ExceptionMiddleware>();
 
         // Add services to the container.
@@ -153,6 +159,7 @@ public class Program
         });
 
         builder.Services.AddConfiguredCors(builder.Configuration);
+        configureServices?.Invoke(builder.Services);
 
         var app = builder.Build();
 
@@ -193,6 +200,6 @@ public class Program
         
         app.MapHealthChecks("/healthcheck");
 
-        app.Run();
+        return app;
     }
 }
