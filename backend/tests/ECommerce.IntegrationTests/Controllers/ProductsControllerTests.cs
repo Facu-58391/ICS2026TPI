@@ -43,7 +43,7 @@ public sealed class ProductsControllerTests : IAsyncLifetime
 
         using var response = await client.PostAsJsonAsync("/api/products", request);
 
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var created = await response.Content.ReadFromJsonAsync<ProductModel.Response>();
         Assert.NotNull(created);
 
