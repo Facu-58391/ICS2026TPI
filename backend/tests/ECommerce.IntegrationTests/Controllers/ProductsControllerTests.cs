@@ -24,7 +24,7 @@ public sealed class ProductsControllerTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Post_Without_Credentials_Returns_Unauthorized()
+    public async Task AddProduct_WhenUnauthenticatedOrNotAdmin_ReturnsUnauthorizedOrForbidden()
     {
         using var client = _factory.CreateApiClient();
         var request = ValidProduct("SKU-101", "INT-101");
@@ -35,7 +35,7 @@ public sealed class ProductsControllerTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Admin_Post_Persists_Valid_Product()
+    public async Task AddProduct_WhenAuthenticatedAsAdmin_PersistsInSqliteAndReturnsCreated()
     {
         using var client = _factory.CreateApiClient();
         await TestAuthentication.SignInAsync(_factory, client, "Admin");
@@ -61,7 +61,7 @@ public sealed class ProductsControllerTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Admin_Post_Duplicate_Sku_Returns_Error_And_Preserves_Existing_Product()
+    public async Task AddProduct_WhenSkuAlreadyExistsInDatabase_ReturnsConflictStatusCode()
     {
         var existing = Product("SKU-101", "INT-102");
         await SeedProductsAsync(existing);
@@ -84,7 +84,7 @@ public sealed class ProductsControllerTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Public_Get_Paginates_Active_Products_And_Exposes_Pagination_Totals()
+    public async Task GetProducts_PublicEndpoint_ReturnsOkWithPaginatedJsonStructure()
     {
         var first = Product("SKU-101", "INT-101");
         var second = Product("SKU-102", "INT-102");
@@ -105,7 +105,7 @@ public sealed class ProductsControllerTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Public_Get_Search_Is_Case_Insensitive_And_Matches_Only_Active_Mouse()
+    public async Task GetProducts_WithQueryStringFilters_ReturnsFilteredResultsFromSqlite()
     {
         var mouse = Product("SKU-101", "INT-101", name: "Mouse gamer");
         var keyboard = Product("SKU-102", "INT-102", name: "Teclado");
@@ -123,7 +123,7 @@ public sealed class ProductsControllerTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Admin_Get_Without_Filter_Includes_Inactive_Product()
+    public async Task GetAuthProducts_AdminEndpoint_WhenCalledByAdmin_IncludesInactiveProducts()
     {
         var inactive = Product("SKU-101", "INT-101", active: false);
         await SeedProductsAsync(inactive);

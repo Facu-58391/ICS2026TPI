@@ -24,7 +24,7 @@ public sealed class OrdersControllerTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Post_Without_Credentials_Returns_Unauthorized()
+    public async Task CreateOrder_WhenUnauthenticated_ReturnsUnauthorized()
     {
         var customer = new Customer("Cliente de prueba", "cliente@example.com", "1122334455");
         var product = NewProduct("SKU-201", "INT-201", stock: 10);
@@ -38,7 +38,7 @@ public sealed class OrdersControllerTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Client_Post_Creates_Order_Decreases_Stock_And_Returns_Location()
+    public async Task CreateOrder_WhenAuthenticatedWithValidData_ReturnsCreatedAndPersistsOrderAndStockInSqlite()
     {
         using var client = _factory.CreateApiClient();
         var customerId = Assert.IsType<Guid>(await TestAuthentication.SignInAsync(_factory, client, "Client"));
@@ -73,7 +73,7 @@ public sealed class OrdersControllerTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Client_Post_With_Insufficient_Stock_Returns_Error_Without_Writes()
+    public async Task CreateOrder_WhenStockIsInsufficient_ReturnsBadRequestWithErrorMessage()
     {
         using var client = _factory.CreateApiClient();
         var customerId = Assert.IsType<Guid>(await TestAuthentication.SignInAsync(_factory, client, "Client"));
