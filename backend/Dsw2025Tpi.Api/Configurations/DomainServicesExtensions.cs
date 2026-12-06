@@ -2,6 +2,7 @@
 using Dsw2025Tpi.Application.Services;
 using Dsw2025Tpi.Data;
 using Dsw2025Tpi.Data.Repositories;
+using Dsw2025Tpi.Data.Seeding;
 using Dsw2025Tpi.Domain.Entities;
 using Dsw2025Tpi.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +21,8 @@ namespace Dsw2025Tpi.Api.Configurations
             });
 
             services.AddScoped<IRepository, EfRepository>();
+            services.AddScoped<ISeedDataReader, JsonSeedDataReader>();
+            services.AddScoped<DatabaseSeeder>();
             services.AddScoped<ProductsManagementService>();
             services.AddScoped<OrdersManagementService>();
             services.AddScoped<CustomersService>();

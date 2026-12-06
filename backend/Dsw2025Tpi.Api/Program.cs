@@ -3,9 +3,6 @@ using Dsw2025Tpi.Api.Configurations;
 using Dsw2025Tpi.Application.Interfaces;
 using Dsw2025Tpi.Application.Services;
 using Dsw2025Tpi.Data;
-using Dsw2025Tpi.Data.Helpers;
-using Dsw2025Tpi.Data.Repositories;
-using Dsw2025Tpi.Domain.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -21,8 +18,14 @@ public class Program
 {
     public static async Task Main(string[] args)
     {
-        var builder = WebApplication.CreateBuilder(args);
+        var app = await CreateApplicationAsync(WebApplication.CreateBuilder(args));
+        await app.RunAsync();
+    }
 
+    internal static async Task<WebApplication> CreateApplicationAsync(
+        WebApplicationBuilder builder,
+        Action<IServiceCollection>? configureServices = null)
+    {
         builder.Services.AddTransient<ExceptionMiddleware>();
 
         // Add services to the container.
@@ -155,59 +158,48 @@ public class Program
             options.UseSqlServer(builder.Configuration.GetConnectionString("Dsw2025Tpi"));
         });
 
-        builder.Services.AddCors(options =>
-        {
-            options.AddPolicy("AllowAll", policy =>
-            {//allow all se cambia por el localhost del front para el desarrollo
-                policy.WithOrigins("http://localhost:5173")
-                      .AllowAnyHeader()
-                      .AllowAnyMethod()
-                      .AllowCredentials();
-            });
-        });
+        builder.Services.AddConfiguredCors(builder.Configuration);
+        configureServices?.Invoke(builder.Services);
 
         var app = builder.Build();
 
-        var rolesToCreate = builder.Configuration.GetSection("Roles").Get<List<string>>();
-
-        using (var scope = app.Services.CreateScope())
-        {
-            var dbContext = scope.ServiceProvider.GetRequiredService<Dsw2025TpiContext>();
-            // dbContext.Database.Migrate(); // Aplica migraciones pendientes
-            dbContext.SeedDatabase();// Carga los datos desde los JSON
-            var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-
-            foreach (var roleName in rolesToCreate!)
-            {
-                if (!await roleManager.RoleExistsAsync(roleName))
-                {
-                    await roleManager.CreateAsync(new IdentityRole(roleName));
-                }
-            }
-
-        }
+        await app.InitializeDatabaseAsync();
 
         // Configure the HTTP request pipeline.
-        if (app.Environment.IsDevelopment())
+        var swaggerEnabled =
+        app.Environment.IsDevelopment() ||
+        app.Configuration.GetValue<bool>("Swagger:Enabled");
+
+        if (swaggerEnabled)
         {
             app.UseSwagger();
-            app.UseSwaggerUI();
+
+            app.UseSwaggerUI(options =>
+            {
+                options.RoutePrefix = "swagger";
+                options.SwaggerEndpoint(
+                    "/swagger/v1/swagger.json",
+                    "ICS2026TPI API v1"
+                );
+            });
         }
 
         app.UseMiddleware<ExceptionMiddleware>();
 
         app.UseHttpsRedirection();
 
+        app.UseRouting();
+
+        app.UseCors("ConfiguredOrigins");
+
         app.UseAuthentication();
 
         app.UseAuthorization();
-
-        app.UseCors("AllowAll");
 
         app.MapControllers();
         
         app.MapHealthChecks("/healthcheck");
 
-        app.Run();
+        return app;
     }
 }

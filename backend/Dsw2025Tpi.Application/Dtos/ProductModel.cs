@@ -13,6 +13,9 @@ namespace Dsw2025Tpi.Application.Dtos
          string Description, decimal CurrentUnitPrice, int StockQuantity, bool IsActive);
 
      public record FilterProduct(string? Status, string? Search, int? PageNumber, int? PageSize);
-     public record ResponsePagination(List<Response> ProductItems, int Total);
+     public record ResponsePagination(List<Response> ProductItems, int Total)
+     {
+         public int TotalItems => Total;
+     }
     }
 }
